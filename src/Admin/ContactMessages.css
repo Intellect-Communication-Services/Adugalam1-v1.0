@@ -1,0 +1,85 @@
+.contact-messages-admin {
+  padding: 20px;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.contact-messages-admin h1 {
+  font-size: 28px;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.contact-messages-admin .subtitle {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.contact-messages-admin .table-container {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  margin-top: 20px;
+}
+
+.contact-messages-admin table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.contact-messages-admin thead {
+  background: #1e293b;
+  color: white;
+}
+
+.contact-messages-admin th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.contact-messages-admin td {
+  padding: 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+  color: #334155;
+  vertical-align: top;
+}
+
+.contact-messages-admin tbody tr:hover {
+  background: #f8fafc;
+}
+
+.contact-messages-admin .subject-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.contact-messages-admin .refresh-btn {
+  background: #18b95c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.contact-messages-admin .refresh-btn:hover {
+  background: #14a04d;
+  transform: translateY(-1px);
+}
+
+.contact-messages-admin .empty-state {
+  padding: 60px;
+  text-align: center;
+  color: #64748b;
+}

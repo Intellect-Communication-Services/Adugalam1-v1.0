@@ -2,127 +2,192 @@ import { useEffect, useState } from "react";
 import "./UserManagement.css";
 
 export default function UserManagement() {
+
   const [users, setUsers] = useState([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState(null);
-  const [reviews, setReviews] = useState([]);
+  const [search, setSearch] = useState("");
+  const [editingUser, setEditingUser] = useState(null);
 
-  
-  useEffect(() => {
-    fetch("http://localhost:5000/api/users")
+  const [form, setForm] = useState({
+    name: "",
+    mobile: "",
+    is_active: true
+  });
+
+
+  const loadUsers = () => {
+
+    fetch(`http://127.0.0.1:8000/api/users/?search=${search}`)
       .then(res => res.json())
-      .then(data => setUsers(data))
-      .catch(err => console.error(err));
-  }, []);
-
-    
-  const openReviews = async (user) => {
-    setSelectedUser(user);
-    setIsModalOpen(true);
-
-    const res = await fetch(
-      `http://localhost:5000/api/reviews/${user._id}`
-    );
-    const data = await res.json();
-    setReviews(data);
+      .then(data => setUsers(data));
   };
 
-  
-  const toggleUserStatus = async (id) => {
-    const res = await fetch(
-      `http://localhost:5000/api/users/${id}/toggle`,
-      { method: "PUT" }
-    );
-    const updated = await res.json();
 
-    setUsers(users.map(u => (u._id === id ? updated : u)));
+  useEffect(() => {
+    loadUsers();
+  }, [search]);
+
+
+  const openEdit = (user) => {
+
+    setEditingUser(user);
+
+    setForm({
+      name: user.name,
+      mobile: user.mobile,
+      is_active: user.is_active
+    });
   };
+
+
+  const updateUser = async () => {
+
+    await fetch(`http://127.0.0.1:8000/api/users/${editingUser.id}/`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form)
+    });
+
+    setEditingUser(null);
+    loadUsers();
+  };
+
+
+  const deleteUser = async (id) => {
+
+    if (!window.confirm("Delete this user?")) return;
+
+    await fetch(`http://127.0.0.1:8000/api/users/${id}/delete/`, {
+      method: "DELETE"
+    });
+
+    loadUsers();
+  };
+
 
   return (
-    <div className="user-management">
-      <h1>User Management</h1>
-      <p className="subtitle">Manage users and monitor their reviews</p>
 
-      <table>
+    <div className="user-container">
+
+      <h2>User Management</h2>
+
+
+      <input
+        placeholder="Search user..."
+        className="search-box"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+
+      <table className="user-table">
+
         <thead>
           <tr>
-            <th>User</th>
+            <th>Name</th>
             <th>Email</th>
             <th>Phone</th>
             <th>Status</th>
-            <th>Reviews</th>
             <th>Actions</th>
           </tr>
         </thead>
 
         <tbody>
+
           {users.map(user => (
-            <tr key={user._id}>
+
+            <tr key={user.id}>
+
               <td>{user.name}</td>
               <td>{user.email}</td>
-              <td>{user.phone}</td>
+              <td>{user.mobile}</td>
+              <td>{user.is_active ? "Active" : "Blocked"}</td>
 
               <td>
-                <span className={`status ${user.status}`}>
-                  {user.status}
-                </span>
-              </td>
 
-              <td>
-                ⭐ {user.rating} ({user.reviewCount})
-                <br />
                 <button
-                  className="review-btn"
-                  onClick={() => openReviews(user)}
+                  className="edit-btn"
+                  onClick={() => openEdit(user)}
                 >
-                  View Reviews
+                  Edit
                 </button>
+
+                <button
+                  className="delete-btn"
+                  onClick={() => deleteUser(user.id)}
+                >
+                  Delete
+                </button>
+
               </td>
 
-              <td>
-                <button
-                  className={user.status === "active" ? "block" : "unblock"}
-                  onClick={() => toggleUserStatus(user._id)}
-                >
-                  {user.status === "active" ? "Block" : "Unblock"}
-                </button>
-              </td>
             </tr>
+
           ))}
+
         </tbody>
+
       </table>
 
-      
-      {isModalOpen && (
+
+      {editingUser && (
+
         <div className="modal">
+
           <div className="modal-content">
-            <span
-              className="close"
-              onClick={() => setIsModalOpen(false)}
-            >
-              ×
-            </span>
 
-            <h2>{selectedUser?.name} Reviews</h2>
+            <h3>Edit User</h3>
 
-            {reviews.length === 0 && <p>No reviews found</p>}
+            <input
+              value={form.name}
+              onChange={(e) =>
+                setForm({...form, name:e.target.value})
+              }
+              placeholder="Name"
+            />
 
-            {reviews.map((r, i) => (
-              <div className="review-card" key={i}>
-                <div className="review-header">
-                  <span className="rating">⭐ {r.rating}</span>
-                  <span className="date">{r.date}</span>
-                </div>
+            <input
+              value={form.mobile}
+              onChange={(e) =>
+                setForm({...form, mobile:e.target.value})
+              }
+              placeholder="Phone"
+            />
 
-                <p><strong>Turf:</strong> {r.turf}</p>
-                <p><strong>Game:</strong> {r.game}</p>
-                <p><strong>Vendor:</strong> {r.vendor}</p>
-                <p className="comment">"{r.comment}"</p>
-              </div>
-            ))}
+            <label>
+
+              Active
+
+              <input
+                type="checkbox"
+                checked={form.is_active}
+                onChange={(e) =>
+                  setForm({...form, is_active:e.target.checked})
+                }
+              />
+
+            </label>
+
+
+            <div className="modal-buttons">
+
+              <button onClick={updateUser}>
+                Save
+              </button>
+
+              <button
+                onClick={() => setEditingUser(null)}
+              >
+                Cancel
+              </button>
+
+            </div>
+
           </div>
+
         </div>
+
       )}
+
     </div>
   );
 }

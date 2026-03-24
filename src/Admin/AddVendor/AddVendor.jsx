@@ -3,13 +3,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 /* District list */
-const LOCATIONS = [
-  "Tirunelveli",
-  "Kanniyakumari",
-  "Virudhunagar",
-  "Tenkasi",
-  "Thoothukudi",
-];
+const LOCATIONS = [ "Tirunelveli",  "Kanniyakumari",   "Virudhunagar",  "Tenkasi",  "Thoothukudi",];
 
 const AddVendor = () => {
   const navigate = useNavigate();
@@ -26,7 +20,7 @@ const AddVendor = () => {
     totalturf: "",
   });
 
-  const gamesList = ["Cricket", "Football", "Badminton", "Tennis"];
+  const gamesList = ["Cricket/Football", "Badminton", "Tennis","Swimming","Volleyball","Basketball","Golf","Kabaddi"];
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });

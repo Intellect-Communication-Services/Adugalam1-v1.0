@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Summary.css";
@@ -179,19 +180,14 @@ const Summary = () => {
             <p>Your ground booking is confirmed</p>
 
             <div className="success-actions">
-              <button
-                className="outline-btn"
-                onClick={() => navigate("/mybooking")}
-              >
-                View My Booking
-              </button>
 
               <button
                 className="outline-btn"
-                onClick={() => navigate("/")}
+                onClick={() => setShowSuccess(false)}
               >
-                Home
+                ok
               </button>
+
             </div>
           </div>
         </div>

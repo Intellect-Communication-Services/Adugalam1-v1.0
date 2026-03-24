@@ -34,7 +34,7 @@ import {
   FaStar as FeatureStar,
   FaCalendarCheck as FeatureCalendar,
   FaBolt as FeatureBolt,
-  FaWhatsapp as FeatureWhatsapp,
+  // FaWhatsapp as FeatureWhatsapp,
   FaLock as FeatureLock,
   FaChartLine as FeatureChart,
   FaShoppingBag as FeatureBag,

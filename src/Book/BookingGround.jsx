@@ -36,10 +36,14 @@ const BookingGround = () => {
       const d = new Date();
       d.setDate(d.getDate() + i);
 
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+
       days.push({
         label: d.toLocaleDateString("en-IN", { weekday: "short" }),
         day: d.getDate(),
-        full: d.toISOString().split("T")[0],
+        full: `${yyyy}-${mm}-${dd}`,
       });
     }
     return days;
@@ -99,7 +103,26 @@ const BookingGround = () => {
         a.start_time.localeCompare(b.start_time)
       );
 
-      const formattedSlots = sorted.map(slot => ({
+      // 🔥 Filter out past slots when today's date is selected
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const todayStr = `${yyyy}-${mm}-${dd}`;
+      const isToday = date === todayStr;
+
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+      const filtered = isToday
+        ? sorted.filter(slot => {
+            // start_time is in "HH:MM:SS" or "HH:MM" format
+            const [h, m] = slot.start_time.split(":").map(Number);
+            const slotMinutes = h * 60 + m;
+            return slotMinutes > currentMinutes;
+          })
+        : sorted;
+
+      const formattedSlots = filtered.map(slot => ({
         ...slot,
         is_booked: slot.is_available === false,
       }));
@@ -194,7 +217,7 @@ const BookingGround = () => {
     <div className="booking-wrapper">
 
       <div className="header">
-        <button className="back-btn2" onClick={() => navigate("/book")}>←</button>
+        <button className="back-btn2" onClick={() => navigate(-1)}>←</button>
         <h2>Booking a ground</h2>
       </div>
 

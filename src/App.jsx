@@ -1,4 +1,6 @@
+import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import LoginPopup from "./Components/LoginPopup/LoginPopup.jsx";
 
 import Navbar from "./Navbar/Navbar.jsx";
 import Footer from "./Footer/Footer.jsx";
@@ -26,6 +28,7 @@ import Terms from "./Settings/Terms.jsx";
 import Privacy from "./Settings/Privacy.jsx";
 import PartnerForm from "./PatnerSection/PartnerForm.jsx";
 import ClubPolicy from "./ClubPolicy/ClubPolicy.jsx";
+import ContactMessages from "./Admin/ContactMessages.jsx";
 
 
 import Dashboard from "./Admin/Dashboard.jsx";
@@ -58,6 +61,7 @@ import Vendorlogout from "./Vendor/Logout.jsx";
 import Scheduletime from "./Vendor/ScheduleTime.jsx";
 import VendorLayout from "./Vendor/layouts/VendorLayout.jsx";
 
+import BannerManagement from "./Admin/BannerManagement/BannerManagement.jsx";
 import Galarypage from "./Book/Galarypage.jsx";
 import BookingGround from "./Book/BookingGround.jsx";
 import Payment from "./Book/PaymentPage";
@@ -81,6 +85,8 @@ const NavbarWrapper = () => {
 
   const hideNavbarRoutes = [
     "/Dashboard",
+    "/AdminLogin",
+    "/AdminSignup",
     "/AdminSettings",
     "/BookingManagement",
     "/Chart",
@@ -91,17 +97,19 @@ const NavbarWrapper = () => {
     "/Vendor",
     "/AdminLogout",
     "/AddTurf",
-    "/vendorRequest",
+    "/VendorRequest",
     "/VendorList",
     "/EditVendor",
     "/TurfList",
     "/VendorDashboard",
     "/addturf",
     "/discount",
+    "/BannerManagement",
     "/VendorBookingManagement",
     "/VendorLogout",
     "/Scheduletime",
-    "/clubpolicy"
+    "/clubpolicy",
+    "/contact-messages"
   ];
 
   if (hideNavbarRoutes.includes(location.pathname)) {
@@ -131,18 +139,20 @@ const FooterWrapper = () => {
     "/Vendor",
     "/AdminLogout",
     "/AddTurf",
-    "/vendorRequest",
+    "/VendorRequest",
     "/VendorList",
     "/EditVendor",
     "/TurfList",
     "/VendorDashboard",
     "/addturf",
     "/discount",
+    "/BannerManagement",
     "/VendorBookingManagement",
     "/VendorLogout",
     "/Scheduletime",
     "/clubpolicy",
     "/mybooking",
+    "/contact-messages",
   ];
 
   if (hideFooterRoutes.includes(location.pathname)) {
@@ -168,7 +178,7 @@ const BottomNavbarWrapper = () => {
     "/Vendor",
     "/AdminLogout",
     "/AddTurf",
-    "/vendorRequest",
+    "/VendorRequest",
     "/VendorList",
     "/EditVendor",
     "/TurfList",
@@ -182,11 +192,15 @@ const BottomNavbarWrapper = () => {
     "/payment",
     "/location",
     "/login",
+    "/BannerManagement",
     "/signup",
     "/VendorLogin",
     "/VendorSignup",
     "/AdminLogin",
-    "/AdminSignup"
+    "/AdminSignup",
+    "/contact-messages"
+
+    
   ];
 
   if (hideBottomNavbarRoutes.includes(location.pathname)) {
@@ -207,10 +221,20 @@ const RouteTransition = ({ children }) => {
 
 /* ---------------- MAIN APP ---------------- */
 const App = () => {
+  const [loginPopupOpen, setLoginPopupOpen] = useState(false);
+
+  useEffect(() => {
+    if (sessionStorage.getItem("showLoginPopup") === "true") {
+      sessionStorage.removeItem("showLoginPopup");
+      setLoginPopupOpen(true);
+    }
+  }, []);
+
   return (
     <Router>
       <ScrollToTop />
       <NavbarWrapper />
+      <LoginPopup isOpen={loginPopupOpen} onClose={() => setLoginPopupOpen(false)} />
 
       <RouteTransition>
         <Routes>
@@ -222,9 +246,11 @@ const App = () => {
           <Route path="/VendorSignup" element={<VendorSignup />} />
           <Route path="/AdminLogin" element={<AdminLogin />} />
           <Route path="/AdminSignup" element={<AdminSignup />} />
+          {/* <Route path="/contact-messages" element={<ContactMessages />} /> */}
 
           {/* USER */}
           <Route path="/book" element={<Book />} />
+          {/* <Route path="/BannerManagement" element={<BannerManagement />} /> */}
           <Route path="/play" element={<Play />} />
           <Route path="/train" element={<Train />} />
           <Route path="/profile" element={<Profile />} />
@@ -247,6 +273,8 @@ const App = () => {
 
           {/* ADMIN */}
           <Route element={<AdminLayout />}>
+            <Route path="/contact-messages" element={<ContactMessages />} />
+            <Route path="/BannerManagement" element={<BannerManagement />} />
             <Route path="/Dashboard" element={<Dashboard />} />
             <Route path="/AdminSettings" element={<AdminSettings />} />
             <Route path="/BookingManagement" element={<Bookingmanagement />} />

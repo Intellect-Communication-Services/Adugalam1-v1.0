@@ -33,7 +33,7 @@ const MyBooking = () => {
 
         const res = await fetch(
         
-          `${API_BASE}api/booking/my-bookings/`,
+          `${API_BASE}/api/booking/my-bookings/`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -125,34 +125,6 @@ const MyBooking = () => {
           ))}
         </div>
       )}
-
-      {/* Bottom Navigation */}
-      <div className="bottom-nav">
-        <div className="nav-item" onClick={() => navigate("/")}>
-          <FaHome />
-          <span>Home</span>
-        </div>
-
-        <div className="nav-item" onClick={() => navigate("/events")}>
-          <FaCalendarAlt />
-          <span>Events</span>
-        </div>
-
-        <div className="nav-item" onClick={() => navigate("/cart")}>
-          <FaShoppingCart />
-          <span>Cart</span>
-        </div>
-
-        <div className="nav-item active">
-          <FaBookmark />
-          <span>My Booking</span>
-        </div>
-
-        <div className="nav-item" onClick={() => navigate("/profile")}>
-          <FaUser />
-          <span>Profile</span>
-        </div>
-      </div>
 
     </div>
   );

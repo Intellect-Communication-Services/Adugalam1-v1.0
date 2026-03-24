@@ -1,76 +1,119 @@
-/* Full screen center */
+/* ---------- GLOBAL ---------- */
 body {
   margin: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-
+  /* background: linear-gradient(135deg, #15803d, #4ade80); */
+  min-height: 100vh;
 }
 
-/* Card container */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #777;
+  font-size: 16px;
+}
+
+.eye-icon:hover {
+  color: #000;
+}
+/* ---------- CARD ---------- */
 .auth-card {
   width: 100%;
   max-width: 380px;
   margin: 80px auto;
   background: #ffffff;
-  padding: 30px 25px;
-  border-radius: 14px;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  padding: 32px 26px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
   text-align: center;
   animation: fadeIn 0.6s ease-in-out;
+  backdrop-filter: blur(8px);
 }
 
-/* Title */
+/* ---------- TITLE ---------- */
 .auth-card h2 {
-  margin-bottom: 20px;
-  color: #333;
-  font-weight: 600;
+  margin-bottom: 22px;
+  color: #222;
+  font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
-/* Inputs */
+/* ---------- INPUTS ---------- */
 .auth-card input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 13px 14px;
   margin-bottom: 14px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
   font-size: 15px;
-  transition: 0.3s;
+  transition: all 0.25s ease;
+  background: #fafafa;
 }
 
 .auth-card input:focus {
   outline: none;
-
-  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+  border-color: #15803d;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
 }
 
-/* Buttons */
+/* ---------- ERROR INPUT ---------- */
+.error-input {
+  border: 1.5px solid #e63946 !important;
+  background: #fff5f5;
+}
+
+/* ---------- BUTTON ---------- */
 .auth-card button {
   width: 100%;
-  padding: 12px;
+  padding: 13px;
   border: none;
-  border-radius: 8px;
-  background: #15803d;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #15803d, #16a34a);
   color: white;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: all 0.25s ease;
+  margin-top: 6px;
 }
 
 .auth-card button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
 }
 
-/* Error text */
+.auth-card button:active {
+  transform: translateY(0);
+}
+
+/* ---------- ERROR TEXT ---------- */
 .error-text {
   color: #e63946;
-  font-size: 14px;
-  margin-bottom: 12px;
+  font-size: 12.5px;
+  margin-top: -6px;
+  margin-bottom: 10px;
+  display: block;
+  text-align: left;
 }
 
-/* Login link */
+/* ---------- LOGIN LINK ---------- */
 .auth-card p {
-  margin-top: 18px;
+  margin-top: 20px;
   font-size: 14px;
   color: #555;
 }
@@ -79,17 +122,62 @@ body {
   color: #ea580c;
   text-decoration: none;
   font-weight: 600;
+  transition: color 0.2s;
 }
 
 .auth-card a:hover {
   text-decoration: underline;
+  color: #c2410c;
 }
 
-/* Mobile responsive */
+/* ---------- PASSWORD BOX ---------- */
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 42px;
+}
+
+.password-box span {
+  position: absolute;
+  right: 14px;
+  top: 46%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6b7280;
+  font-size: 18px;
+}
+
+.password-box span:hover {
+  color: #15803d;
+}
+
+/* ---------- PASSWORD RULES ---------- */
+.password-rules {
+  list-style: none;
+  padding: 0;
+  margin: -4px 0 12px;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.password-rules li {
+  color: #9ca3af;
+  margin-bottom: 3px;
+  transition: 0.2s;
+}
+
+.password-rules li.valid {
+  color: #15803d;
+  font-weight: 500;
+}
+
+/* ---------- MOBILE ---------- */
 @media (max-width: 480px) {
   .auth-card {
     margin: 40px 16px;
-    padding: 25px 20px;
+    padding: 26px 20px;
   }
 
   .auth-card h2 {
@@ -97,11 +185,11 @@ body {
   }
 }
 
-/* Animation */
+/* ---------- ANIMATION ---------- */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;

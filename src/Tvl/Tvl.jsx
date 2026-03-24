@@ -2,7 +2,7 @@ import React from "react";
 import "./tvl.css";
 import heart from "../assets/heart.gif";
 
-const Tvl = ({ onHit }) => {
+const Tvl = ({ onHit, hitCount }) => {
   return (
     <div className="tvl-wrapper">
       {/* LEFT */}
@@ -16,13 +16,14 @@ const Tvl = ({ onHit }) => {
       {/* RIGHT */}
       <div className="tvl-right">
         <p className="hit-me">Hit me!</p>
-        <img
-          src={heart}
-          alt="Heart"
-          className="heart-img"
-          onClick={onHit}   // ⭐ SAME PAGE SWITCH
-          style={{ cursor: "pointer" }}
-        />
+        <div className="heart-container" onClick={onHit} style={{ cursor: "pointer" }}>
+          <img
+            src={heart}
+            alt="Heart"
+            className="heart-img animate-pulse-slow"
+          />
+          <div className="hit-counter-badge">{hitCount}</div>
+        </div>
       </div>
     </div>
   );

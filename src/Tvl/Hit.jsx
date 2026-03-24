@@ -2,7 +2,7 @@ import React from "react";
 import "./hit.css";
 import heart from "../assets/heart.gif";
 
-const Hit = () => {
+const Hit = ({ hitCount }) => {
   return (
     <div className="hit-wrapper">
       {/* LEFT SIDE */}
@@ -20,11 +20,14 @@ const Hit = () => {
 
         <div className="hit-heart-row">
           <span className="hit-you">Y</span>
-          <img src={heart} alt="heart" className="hit-heart" />
+          <div className="hit-heart-container">
+            <img src={heart} alt="heart" className="hit-heart animate-pulse-slow" />
+            <div className="hit-count-bottom">{hitCount}</div>
+          </div>
           <span className="hit-you">U</span>
         </div>
 
-        <p className="hit-made">made with love</p>
+        <p className="hit-made">made with love from Adugalam</p>
       </div>
     </div>
   );

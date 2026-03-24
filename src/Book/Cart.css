@@ -4,9 +4,28 @@
   background: #fff;
   min-height: 100vh;
   padding: 20px;
-  padding-bottom: 140px; /* space for grand total + navbar */
+  padding-bottom: 140px; 
   color: #000;
   font-family: "Inter", sans-serif;
+}
+
+
+/* ================= BACK BUTTON ================= */
+
+.back-btn2 {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background: #000;
+  color: #fff;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 50;
+  margin-top: 60px;
 }
 
 /* ================= CART CARD ================= */
@@ -18,6 +37,7 @@
   background: rgba(0, 0, 0, 0.03);
   border-radius: 16px;
   margin-bottom: 20px;
+  margin-top: 35px;
 }
 
 .cart-card img {
@@ -46,9 +66,9 @@
 /* ================= GRAND TOTAL BAR ================= */
 
 .grandcheck {
-  position: fixed;          /* ✅ FIXED ABOVE NAVBAR */
-  bottom: 60px;             /* navbar height */
+  position: fixed;
   left: 0;
+  bottom: 100px;           /* navbar height */
   width: 100%;
   background: #fff;
   padding: 15px 20px;
@@ -56,10 +76,8 @@
   justify-content: space-between;
   align-items: center;
   border-top: 1px solid #eee;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-  z-index: 20;
+  z-index: 20;            /* above navbar */
 }
-
 .grand-left {
   display: flex;
   flex-direction: column;
@@ -97,11 +115,10 @@
 }
 
 /* ================= BOTTOM NAVBAR ================= */
-
 .bottom-nav {
-  position: fixed;      /* ✅ ALWAYS SCREEN BOTTOM */
-  bottom: 0;
+  position: fixed;
   left: 0;
+  bottom: 0;
   width: 100%;
   height: 60px;
   background: #fff;
@@ -110,9 +127,8 @@
   justify-content: space-around;
   align-items: center;
   border-top: 1px solid #ddd;
-  z-index: 30;
+  z-index: 15;
 }
-
 .nav-item {
   display: flex;
   flex-direction: column;
