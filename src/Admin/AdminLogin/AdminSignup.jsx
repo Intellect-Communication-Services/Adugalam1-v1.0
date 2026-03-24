@@ -157,7 +157,7 @@ const AdminSignup = () => {
         {/* 🔗 Login Redirect */}
          <p className="login-link">
               Already have an account?
-           <Link to="AdminLogin"> Login</Link>
+           <Link to="/AdminLogin"> Login</Link>
           </p>
 
       </div>

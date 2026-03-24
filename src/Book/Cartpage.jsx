@@ -23,7 +23,7 @@ const Cartpage = () => {
     return (
       <div style={{ padding: "20px" }}>
         <h3>No booking found</h3>
-        <button onClick={() => navigate("/book")}>
+        <button onClick={() => navigate("/")}>
           Go Back
         </button>
       </div>
@@ -108,6 +108,10 @@ const Cartpage = () => {
 
       {/* ===== CART CARD ===== */}
       <div className="cart-card">
+    
+    <button className="back-btn2" onClick={() => navigate(-1)}>
+      ←
+    </button>
         <img src={booking.image} alt="ground" />
 
         <div className="cart-info">
@@ -135,35 +139,6 @@ const Cartpage = () => {
         </button>
       </div>
 
-      {/* ===== BOTTOM NAV ===== */}
-      <div className="bottom-nav">
-
-        <div className="nav-item" onClick={() => navigate("/")}>
-          <FaHome />
-          <span>Home</span>
-        </div>
-
-        <div className="nav-item" onClick={() => navigate("/events")}>
-          <FaCalendarAlt />
-          <span>Events</span>
-        </div>
-
-        <div className="nav-item active">
-          <FaShoppingCart />
-          <span>Cart</span>
-        </div>
-
-        <div className="nav-item" onClick={() => navigate("/mybooking")}>
-          <FaBookmark />
-          <span>My booking</span>
-        </div>
-
-        <div className="nav-item" onClick={() => navigate("/profile")}>
-          <FaUser />
-          <span>Profile</span>
-        </div>
-
-      </div>
 
     </div>
   );

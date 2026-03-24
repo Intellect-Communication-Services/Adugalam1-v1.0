@@ -33,12 +33,14 @@ export default function AdminSidebar() {
       {/* MANAGEMENT */}
       <p className="menu-title">MANAGEMENT</p>
       <ul>
-        <li><NavLink to="/Vendor">Vendor Management</NavLink></li>
+        {/* <li><NavLink to="/Vendor">Vendor Management</NavLink></li> */}
         <li><NavLink to="/UserManagement">User Management</NavLink></li>
-        <li><NavLink to="/TurfManagement">Turf Management</NavLink></li>
+        {/* <li><NavLink to="/TurfManagement">Turf Management</NavLink></li> */}
         <li><NavLink to="/BookingManagement">Booking Management</NavLink></li>
         <li><NavLink to="/PaymentsReport">Payments & Reports</NavLink></li>
-        <li><NavLink to="/AdminSettings">Settings</NavLink></li>
+        <li><NavLink to="/contact-messages">Contact Messages</NavLink></li>
+        {/* <li><NavLink to="/AdminSettings">Settings</NavLink></li> */}
+        <li><NavLink to="/BannerManagement">Homepage Banner</NavLink></li>
       </ul>
       <p className="menu-title">Turf MANAGEMENT</p>
       <ul>
@@ -48,6 +50,14 @@ export default function AdminSidebar() {
         <li><NavLink to="/VendorRequest">Vendor Request </NavLink></li>
         <li><NavLink to="/VendorList">Vendor List </NavLink></li>
       </ul>
+
+
+      <p className="menu-title">Event MANAGEMENT</p>
+      <ul>
+        <li><NavLink to="/AdminEvent">Event List </NavLink></li>
+        <li><NavLink to="/Eventlist">Add Event</NavLink></li>
+      </ul>
+
       {/* Logout */}
       <button className="logout-btn" onClick={handleLogout}>
         Logout

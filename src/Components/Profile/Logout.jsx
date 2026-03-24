@@ -22,25 +22,29 @@ const Logout = ({ setOpen }) => {
       setOpen(false);
     }
 
+    // Signal that the login popup should open on the next page load
+    sessionStorage.setItem("showLoginPopup", "true");
+
     // Force complete page reload and navigation
     window.location.assign("/");
   };
 
   return (
     <div className='logout-container'>
-
-     
-
       <div className="popup">
-         
-        <MdLogout className='logout-icon' />
-        <p>Are you sure you want to logout ?</p>
 
+        {/* Icon in a colored circle */}
+        <div className="logout-icon-wrap">
+          <MdLogout className='logout-icon' />
+        </div>
+
+        <p className="popup-title">Log out?</p>
+        <p>Are you sure you want to log out of your account?</p>
 
         <div className="btn-holder">
           <button type="button" className='cancel-btn' onClick={() => {
             if (setOpen) setOpen(false);
-          }}>cancel</button>
+          }}>Cancel</button>
           <button
             type="button"
             className='logout-btn'
@@ -49,13 +53,10 @@ const Logout = ({ setOpen }) => {
               handleLogout(e);
             }}
           >
-            Logout
+            Log out
           </button>
         </div>
       </div>
-
-
-
     </div>
   )
 }

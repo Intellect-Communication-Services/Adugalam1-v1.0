@@ -122,7 +122,7 @@ const [loading, setLoading] = useState(true);
         and never miss a game again.
       </h6>
      <div className="button-row11">
-  <button className="start5" onClick={()=>navigate("/StartPlaying")}>Start Playing →</button>
+  <button className="start5" onClick={()=>navigate("/Bookhome")}>Start Playing →</button>
   <button className="venue-btn11" onClick={()=>navigate("/FindVenues")}>Find Venues</button>
 </div>
 </div>

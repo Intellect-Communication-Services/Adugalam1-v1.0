@@ -39,17 +39,17 @@ const Profile = () => {
           <FaChevronRight />
         </div>
 
-        <div className="profile-item" onClick={() => navigate("/myfavourite")}>
+        {/* <div className="profile-item" onClick={() => navigate("/myfavourite")}>
           <FaHeart />
           <span>My favourite</span>
           <FaChevronRight />
-        </div>
+        </div> */}
 
-        <div className="profile-item" onClick={() => navigate("/myreviews")}>
+        {/* <div className="profile-item" onClick={() => navigate("/myreviews")}>
           <FaStar />
           <span>My reviews</span>
           <FaChevronRight />
-        </div>
+        </div> */}
 
         <div
           className="profile-item"

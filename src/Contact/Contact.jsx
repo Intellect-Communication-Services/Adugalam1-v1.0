@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import API from "../api/api";
 import {
   FiMail,
   FiPhone,
@@ -9,7 +10,7 @@ import {
 } from "react-icons/fi";
 import "./Contact.css";
 
-import { useEffect } from "react";
+
 import Run from "../Run.jsx";
 
 const Contact = () => {
@@ -21,13 +22,24 @@ const Contact = () => {
     message: "",
   });
 
+  const [status, setStatus] = useState({ type: "", message: "" });
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(form);
+    setStatus({ type: "info", message: "Sending..." });
+    try {
+      await API.post("api/contact/submit/", form);
+      setStatus({ type: "success", message: "Message sent successfully! We will get back to you soon." });
+      setForm({ name: "", email: "", phone: "", subject: "", message: "" });
+      e.target.reset();
+    } catch (err) {
+      console.error(err);
+      setStatus({ type: "error", message: "Something went wrong. Please try again later." });
+    }
   };
 
 
@@ -95,6 +107,21 @@ const Contact = () => {
           <h3>
             <FiMessageSquare /> Send us a Message
           </h3>
+
+          {status.message && (
+            <div style={{
+              padding: '10px',
+              marginBottom: '20px',
+              borderRadius: '5px',
+              backgroundColor: status.type === 'success' ? '#dcfce7' : status.type === 'error' ? '#fee2e2' : '#f1f5f9',
+              color: status.type === 'success' ? '#166534' : status.type === 'error' ? '#991b1b' : '#334155',
+              border: `1px solid ${status.type === 'success' ? '#bbf7d0' : status.type === 'error' ? '#fecaca' : '#e2e8f0'}`,
+              textAlign: 'center',
+              fontWeight: '500'
+            }}>
+              {status.message}
+            </div>
+          )}
 
           <div className="form-row">
             <div className="form-group">

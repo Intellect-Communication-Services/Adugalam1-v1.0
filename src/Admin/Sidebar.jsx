@@ -1,3 +1,5 @@
+import { NavLink } from "react-router-dom";
+
 function sidebar()
 {
   return(
@@ -29,7 +31,9 @@ function sidebar()
     <li>
       <NavLink to="/PaymentsReport">Payments & Reports</NavLink>
     </li>
-
+    <li>
+      <NavLink to="/contact-messages">Contact Messages</NavLink>
+    </li>
     <li>
       <NavLink to="/AdminSettings">Settings</NavLink>
     </li>

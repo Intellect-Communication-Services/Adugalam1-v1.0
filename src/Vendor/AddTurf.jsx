@@ -7,7 +7,7 @@ import {
   Marker,
 } from "@react-google-maps/api";
 
-const games = ["Cricket/Football", "Batmiton", "Tennis"];
+const games = ["Cricket/Football", "Badminton", "Tennis","Swimming","Volleyball","Basketball","Golf","Kabaddi"];
 const amenities = ["Camera", "Parking", "Water", "Toilet"];
 const features = ["Indoor", "Outdoor", "Grass Turf"];
 
@@ -84,47 +84,35 @@ export default function AddTurf() {
   const handleRadio = (key, val) =>
     setForm((p) => ({ ...p, [key]: [val] }));
 
-  const validateImageSize = (file, type) =>
-    new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        if (type === "gallery") {
-          resolve(img.width === 1200 && img.height === 799);
-        } else {
-          resolve(img.width === 1623 && img.height === 1080);
-        }
-      };
-      img.src = URL.createObjectURL(file);
-    });
 
   const processFiles = async (files, name) => {
-    const allowed = ["image/jpeg", "image/jpg", "image/png"];
-    const validFiles = [];
+  const allowed = ["image/jpeg", "image/jpg", "image/png"];
+  const maxSize = 2 * 1024 * 1024; // 2MB
 
-    for (const file of Array.from(files)) {
-      if (!allowed.includes(file.type)) {
-        alert("Only JPG, JPEG, PNG images allowed");
-        continue;
-      }
+  const validFiles = [];
 
-      const sizeOk = await validateImageSize(file, name);
-      if (!sizeOk) {
-        alert(
-          name === "gallery"
-            ? "Gallery must be 1200x675 resolution (16:9)"
-            : "Banner must be 1920x1080 resolution (16:9)"
-        );
-        continue;
-      }
+  for (const file of Array.from(files)) {
 
-      validFiles.push(file);
+    // ✅ Type validation
+    if (!allowed.includes(file.type)) {
+      alert("Only JPG, JPEG, PNG images allowed");
+      continue;
     }
 
-    setForm((p) => ({
-      ...p,
-      [name]: [...p[name], ...validFiles],
-    }));
-  };
+    // ✅ Size validation
+    if (file.size > maxSize) {
+      alert("Image size must be less than 2MB");
+      continue;
+    }
+
+    validFiles.push(file);
+  }
+
+  setForm((p) => ({
+    ...p,
+    [name]: [...p[name], ...validFiles],
+  }));
+};
 
   const handleFile = (e) => {
     processFiles(e.target.files, e.target.name);
@@ -663,4 +651,3 @@ export default function AddTurf() {
     </div>
   );
 }
-

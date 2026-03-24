@@ -2,9 +2,13 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Settings.css";
 import {
-  FaHeart,
+  FaLock,
+  FaShieldAlt,
+  FaFileAlt,
+  FaUserTimes,
   FaChevronRight,
   FaTrash,
+  FaArrowLeft,
 } from "react-icons/fa";
 
 const Settings = () => {
@@ -13,33 +17,44 @@ const Settings = () => {
 
   // 🔥 DELETE ACCOUNT FUNCTION
   const handleDeleteAccount = () => {
-    // ❌ Remove user data
     localStorage.removeItem("user");
     localStorage.removeItem("isAuthenticated");
 
-    // 🔄 Update navbar immediately
     window.dispatchEvent(new Event("authChange"));
 
-    // Close modal
     setShowConfirm(false);
 
-    // Optional confirmation
-    alert("Your account has been permanently deleted ");
+    alert("Your account has been permanently deleted");
 
-    // Redirect to login
     navigate("/login");
   };
 
   return (
     <div className="Settings-Page">
-      <h2 className="Setting-heading">Settings</h2>
+      <div className="settings-inner">
 
-      <div className="Setting-List">
+        {/* ✅ HEADER */}
+        <div className="setting-header">
+          <button
+            className="settings-back-btn"
+            onClick={() => navigate(-1)}
+          >
+            <FaArrowLeft />
+          </button>
+
+          <h2 className="Setting-heading">Settings</h2>
+
+          {/* Invisible spacer to keep title centered */}
+          <div className="header-spacer" />
+        </div>
+
+        <div className="Setting-List">
+
         <div
           className="Setting-items"
           onClick={() => navigate("/ChangePassword")}
         >
-          <FaHeart />
+          <FaLock />
           <span>Change Password</span>
           <FaChevronRight />
         </div>
@@ -48,7 +63,7 @@ const Settings = () => {
           className="Setting-items"
           onClick={() => navigate("/Privacy")}
         >
-          <FaHeart />
+          <FaShieldAlt />
           <span>Privacy & Policy</span>
           <FaChevronRight />
         </div>
@@ -57,7 +72,7 @@ const Settings = () => {
           className="Setting-items"
           onClick={() => navigate("/Terms")}
         >
-          <FaHeart />
+          <FaFileAlt />
           <span>Terms & Conditions</span>
           <FaChevronRight />
         </div>
@@ -67,11 +82,14 @@ const Settings = () => {
           className="Setting-items danger"
           onClick={() => setShowConfirm(true)}
         >
-          <FaHeart />
+          <FaUserTimes />
           <span>Delete Account</span>
           <FaChevronRight />
         </div>
-      </div>
+
+        </div>
+
+      </div>{/* end settings-inner */}
 
       {/* CONFIRMATION POPUP */}
       {showConfirm && (
@@ -87,6 +105,7 @@ const Settings = () => {
             </p>
 
             <div className="modal-actions">
+
               <button
                 className="btn-no"
                 onClick={() => setShowConfirm(false)}
@@ -100,10 +119,12 @@ const Settings = () => {
               >
                 Yes, Delete
               </button>
+
             </div>
           </div>
         </div>
       )}
+
     </div>
   );
 };

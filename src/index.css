@@ -39,18 +39,3 @@ body {
     transform: translateY(0);
   }
 }
-
-/* Global Container for Home Page and other layouts */
-.main-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 28px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-@media (max-width: 768px) {
-  .main-container {
-    padding: 0 16px;
-  }
-}

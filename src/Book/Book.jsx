@@ -14,13 +14,22 @@ const GroundDetails = () => {
   const [searchParams] = useSearchParams();
 
   const turfId = searchParams.get("turf_id");
-  const game = searchParams.get("game");
 
   const [turf, setTurf] = useState(null);
   const [agreePolicy, setAgreePolicy] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  // ✅ FETCH TURF LIST
+  // ✅ NEW: slider state
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  // ✅ SCROLL TO TOP when data finishes loading
+  useEffect(() => {
+    if (!loading) {
+      window.scrollTo(0, 0);
+    }
+  }, [loading]);
+  
+  // ✅ FETCH TURF
   useEffect(() => {
     if (!turfId) return;
 
@@ -29,8 +38,6 @@ const GroundDetails = () => {
     axios
       .get(`${API_BASE}/api/turfs/`)
       .then((res) => {
-
-        // ✅ SUPPORT BOTH ARRAY + PAGINATION RESPONSE
         const turfs = Array.isArray(res.data)
           ? res.data
           : res.data.results || [];
@@ -55,11 +62,33 @@ const GroundDetails = () => {
     return `${API_BASE}${img}`;
   };
 
+  // ✅ IMAGE ARRAY
+  const images = turf?.banner_images || [];
+
+  // ✅ SLIDER FUNCTIONS
+  const nextImage = () => {
+    setCurrentIndex((prev) =>
+      prev === images.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const prevImage = () => {
+    setCurrentIndex((prev) =>
+      prev === 0 ? images.length - 1 : prev - 1
+    );
+  };
+
+  // ⭐ GOOGLE MAP NAVIGATION
+  const openMapNavigation = () => {
+    if (!turf?.latitude || !turf?.longitude) return;
+
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${turf.latitude},${turf.longitude}`;
+    window.open(url, "_blank");
+  };
+
   // ✅ LOADING
   if (loading) return <p style={{ padding: 20 }}>Loading...</p>;
-
-  if (!turf)
-    return <p style={{ padding: 20 }}>Ground not found</p>;
+  if (!turf) return <p style={{ padding: 20 }}>Ground not found</p>;
 
   return (
     <div className="ground-pagee">
@@ -67,27 +96,39 @@ const GroundDetails = () => {
       {/* HEADER */}
       <div className="gp-headerr">
         <button
-
-className="back-btnn"
+          className="back-btnn"
           style={{ color: "black" }}
-
           onClick={() => navigate(-1)}
         >
           <VscChevronLeft />
         </button>
       </div>
 
-      {/* IMAGE */}
-      <div className="gp-image-wrapperr">
+      {/* IMAGE SLIDER */}
+      <div className="gp-image-wrapperr" style={{ position: "relative" }}>
         <img
-          src={getImageUrl(turf.banner_images?.[0])}
+          src={getImageUrl(images[currentIndex])}
           alt={turf.name}
           className="gp-imagee"
         />
 
+        {/* LEFT ARROW */}
+        {images.length > 1 && (
+          <button className="slider-btn left" onClick={prevImage}>
+            ❮
+          </button>
+        )}
+
+        {/* RIGHT ARROW */}
+        {images.length > 1 && (
+          <button className="slider-btn right" onClick={nextImage}>
+            ❯
+          </button>
+        )}
+
         <div className="gp-image-overlayy">
           <span className="gp-image-counterr">
-            1/{turf.banner_images?.length || 1}
+            {currentIndex + 1}/{images.length || 1}
           </span>
 
           <span className="gp-pricee">
@@ -100,12 +141,15 @@ className="back-btnn"
       <div className="gp-contentt">
 
         <span className="gp-tagg">
-          {game || "Ground"}
+          {turf.games?.length
+            ? turf.games[0].replace(/[\[\]"]/g, "")
+            : "Ground"}
         </span>
 
         <div
           className="gp-location-ratingg"
-          style={{ marginTop: 30 }}
+          style={{ marginTop: 30, cursor: "pointer" }}
+          onClick={openMapNavigation}
         >
           <span className="gp-location-dott">
             <FaLocationDot size={18} />
@@ -126,8 +170,13 @@ className="back-btnn"
           </p>
         </div>
       </div>
+
       <GroundFacilities turf={turf} />
-      <Gallery images={turf.gallery_images || turf.banner_images || []} turfId={turf.id} />
+
+      <Gallery
+        images={turf.gallery_images || turf.banner_images || []}
+        turfId={turf.id}
+      />
 
       <br />
       <br />
@@ -137,9 +186,7 @@ className="back-btnn"
         <input
           type="checkbox"
           checked={agreePolicy}
-          onChange={(e) =>
-            setAgreePolicy(e.target.checked)
-          }
+          onChange={(e) => setAgreePolicy(e.target.checked)}
         />
         <span>
           I agree to the{" "}

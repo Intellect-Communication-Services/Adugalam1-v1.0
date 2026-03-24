@@ -1,14 +1,28 @@
 import React, { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import { CgProfile } from "react-icons/cg";
+import {
+  FaHome,
+  FaPlay,
+  FaCalendarCheck,
+  FaDumbbell,
+  FaShoppingBag,
+  FaTrophy,
+  FaCalendarAlt,
+  FaInfoCircle,
+  FaEnvelope,
+  FaHandshake,
+  FaUser,
+  FaSignOutAlt,
+} from "react-icons/fa";
 import "./Navbar.css";
-import LocationIcon from "../images/image copy 2.png";
 import { logoutUser } from "../utils/auth";
 import Logout from "../Components/Profile/Logout";
 import { CiLocationOn } from "react-icons/ci";
 
 const Navbar = () => {
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const [isAuth, setIsAuth] = useState(false);
   const [locationName, setLocationName] = useState("Select City");
@@ -141,11 +155,17 @@ const Navbar = () => {
 
           {/* MOBILE PROFILE */}
           <div className="mobile-profile-right">
-            {isAuth && (
+            {isAuth ? (
               <NavLink to="/profile" className="mobile-profile user-profile-box">
                 <CgProfile size={22} />
                 {displayName && <span className="navbar-username">{displayName}</span>}
               </NavLink>
+            ) : (
+              location.pathname !== "/login" && (
+                <NavLink to="/login" className="btn-primary mobile-login-btn">
+                  Login
+                </NavLink>
+              )
             )}
           </div>
 
@@ -195,44 +215,83 @@ const Navbar = () => {
       {open && <div className="sidebar-overlay" onClick={closeSidebar} />}
 
       <aside className={`mobile-sidebar ${open ? "open" : ""}`}>
+
+        {/* Header */}
         <div className="sidebar-header">
           <span className="sidebar-logo">Adugalam</span>
-
           <button className="sidebar-close" onClick={closeSidebar}>
             <FiX size={22} />
           </button>
         </div>
 
-        <nav className="sidebar-links">
-          <NavLink to="/" end onClick={closeSidebar}>Home</NavLink>
-
-
-
-
-          <NavLink to="/play" onClick={closeSidebar}>Play</NavLink>
-          <NavLink to="/Bookhome" onClick={closeSidebar}>Book</NavLink>
-          <NavLink to="/train" onClick={closeSidebar}>Train</NavLink>
-          <NavLink to="/shop" onClick={closeSidebar}>Shop</NavLink>
-          <NavLink to="/tournaments" onClick={closeSidebar}>Tournaments</NavLink>
-          <NavLink to="/events" onClick={closeSidebar}>Events</NavLink>
-          <NavLink to="/about" onClick={closeSidebar}>About</NavLink>
-          <NavLink to="/contact" onClick={closeSidebar}>Contact</NavLink>
-          <NavLink to="/profile" onClick={closeSidebar}>Profile</NavLink>
-          <div className="sidebar-logout" onClick={() => {
-            setLogoutPopupOpen(true);
-          }}>
-            Logout
+        {/* User greeting — shown only when logged in */}
+        {isAuth && (
+          <div className="sidebar-user">
+            <div className="sidebar-avatar">
+              <FaUser />
+            </div>
+            <div className="sidebar-user-info">
+              <span className="sidebar-user-name">{displayName || "My Account"}</span>
+              <NavLink to="/MyProfile" onClick={closeSidebar}> <span className="sidebar-user-sub" >View Profile</span>  </NavLink>
+            </div>
           </div>
+        )}
 
-
-
-
-          {!isAuth && (
-            <NavLink to="/login" onClick={closeSidebar} className="sidebar-login">
-              Login
+        {/* Nav links */}
+        <nav className="sidebar-links">
+          <NavLink to="/" end onClick={closeSidebar}>
+            <FaHome className="sidebar-link-icon" /> Home
+          </NavLink>
+          <NavLink to="/play" onClick={closeSidebar}>
+            <FaPlay className="sidebar-link-icon" /> Play
+          </NavLink>
+          <NavLink to="/Bookhome" onClick={closeSidebar}>
+            <FaCalendarCheck className="sidebar-link-icon" /> Book
+          </NavLink>
+          <NavLink to="/train" onClick={closeSidebar}>
+            <FaDumbbell className="sidebar-link-icon" /> Train
+          </NavLink>
+          <NavLink to="/shop" onClick={closeSidebar}>
+            <FaShoppingBag className="sidebar-link-icon" /> Shop
+          </NavLink>
+          <NavLink to="/tournaments" onClick={closeSidebar}>
+            <FaTrophy className="sidebar-link-icon" /> Tournaments
+          </NavLink>
+          <NavLink to="/events" onClick={closeSidebar}>
+            <FaCalendarAlt className="sidebar-link-icon" /> Events
+          </NavLink>
+          <NavLink to="/about" onClick={closeSidebar}>
+            <FaInfoCircle className="sidebar-link-icon" /> About
+          </NavLink>
+          <NavLink to="/contact" onClick={closeSidebar}>
+            <FaEnvelope className="sidebar-link-icon" /> Contact
+          </NavLink>
+          <NavLink to="/partner" onClick={closeSidebar}>
+            <FaHandshake className="sidebar-link-icon" /> Partner With Us
+          </NavLink>
+          {isAuth && (
+            <NavLink to="/profile" onClick={closeSidebar}>
+              <FaUser className="sidebar-link-icon" /> Profile
             </NavLink>
           )}
         </nav>
+
+        {/* Bottom actions */}
+        <div className="sidebar-bottom">
+          {!isAuth ? (
+            <NavLink to="/login" onClick={closeSidebar} className="sidebar-login">
+              Login
+            </NavLink>
+          ) : (
+            <button className="sidebar-logout-btn" onClick={() => {
+              setLogoutPopupOpen(true);
+              closeSidebar();
+            }}>
+              <FaSignOutAlt className="sidebar-link-icon" /> Log out
+            </button>
+          )}
+        </div>
+
       </aside>
 
       {/* LOGOUT POPUP */}
@@ -242,4 +301,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

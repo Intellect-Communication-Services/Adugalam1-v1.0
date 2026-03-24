@@ -162,7 +162,7 @@ export default function TurfList() {
                   <td>
                     {Array.isArray(turf.games) && turf.games.length > 0 ? (
                       turf.games.map((game, i) => (
-                        <span key={i} className="game-tag">
+                        <span key={i} className="game-tag"> 
                           {game}
                         </span>
                       ))

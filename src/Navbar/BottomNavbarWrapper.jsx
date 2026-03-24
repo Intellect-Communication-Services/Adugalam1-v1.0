@@ -13,7 +13,8 @@ const BottomNavbarWrapper = () => {
     "/Dashboard",
     "/VendorDashboard",
     "/VendorLayout",
-    "/location"
+    "/location",
+    
   ];
 
   if (hideBottomNavRoutes.includes(location.pathname)) {

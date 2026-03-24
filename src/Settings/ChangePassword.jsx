@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 import "./ChangePassword.css";
 import { logoutUser } from "../utils/auth";
 
@@ -11,58 +12,82 @@ const ChangePassword = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleChangePassword = (e) => {
+  const handleChangePassword = async (e) => {
     e.preventDefault();
 
-    const savedUser = JSON.parse(localStorage.getItem("user"));
-
-    if (!savedUser) {
-      setError("No user found. Please login again.");
-      return;
-    }
-
-    //  Old password check
-    if (oldPassword !== savedUser.password) {
-      setError("Old password is incorrect");
-      return;
-    }
-
-    //  New password validation
+    // Client-side validation before hitting the API
     if (newPassword.length < 6) {
       setError("New password must be at least 6 characters");
       return;
     }
 
-    // Confirm password check
     if (newPassword !== confirmPassword) {
       setError("New password and confirm password do not match");
       return;
     }
 
-    //  Update password
-    const updatedUser = {
-      ...savedUser,
-      password: newPassword,
-    };
+    const accessToken = localStorage.getItem("access");
+    if (!accessToken) {
+      setError("You are not logged in. Please login again.");
+      return;
+    }
 
-    localStorage.setItem("user", JSON.stringify(updatedUser));
+    setLoading(true);
+    setError("");
 
-    // Force logout
-    logoutUser();
+    try {
+      const response = await fetch("http://localhost:8000/api/user/change-password/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({
+          old_password: oldPassword,
+          new_password: newPassword,
+        }),
+      });
 
-    setSuccess("Password changed successfully. Please login again.");
+      const data = await response.json();
 
-    // Redirect to login
-    setTimeout(() => {
-      navigate("/login");
-    }, 1500);
+      if (!response.ok) {
+        // Show the backend error message (e.g. "Old password is incorrect")
+        setError(data.error || "Failed to change password. Please try again.");
+        return;
+      }
+
+      setSuccess("Password changed successfully. Please login again.");
+
+      // Log the user out so they re-authenticate with the new password
+      setTimeout(() => {
+        logoutUser();
+        navigate("/login");
+      }, 1500);
+    } catch (err) {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="change-password-page">
-      <form className="change-password-card" onSubmit={handleChangePassword}>
+
+      {/* ✅ HEADER WITH BACK BUTTON */}
+      <div className="change-header">
+        <button
+          className="back-button"
+          onClick={() => navigate(-1)}
+        >
+          <FaArrowLeft />
+        </button>
+
         <h2>Change Password</h2>
+      </div>
+
+      <form className="change-password-card" onSubmit={handleChangePassword}>
 
         {error && <p className="error-text">{error}</p>}
         {success && <p className="success-text">{success}</p>}
@@ -100,9 +125,10 @@ const ChangePassword = () => {
           }}
         />
 
-        <button type="submit" className="change-btn">
-          Update Password
+        <button type="submit" className="change-btn" disabled={loading}>
+          {loading ? "Updating..." : "Update Password"}
         </button>
+
       </form>
     </div>
   );

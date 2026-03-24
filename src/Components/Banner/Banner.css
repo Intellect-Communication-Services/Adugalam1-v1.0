@@ -1,6 +1,6 @@
 /* Wrapper for banner + dots */
 .banner-wrapper {
-  width: 100%;
+  width: 95%;
   margin: auto;
   position: relative;
 }
@@ -63,8 +63,18 @@
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s;
 }
 
+.banner-content button:hover {
+  transform: translateY(-2px);
+  background: #f0f0f0;
+}
+
+/* 🔘 Dots outside banner */
 /* 🔘 Dots outside banner */
 .dots {
   margin-top: 12px;

@@ -37,7 +37,7 @@ import {
   FaStar as FeatureStar,
   FaCalendarCheck as FeatureCalendar,
   FaBolt as FeatureBolt,
-  FaWhatsapp as FeatureWhatsapp,
+  // FaWhatsapp as FeatureWhatsapp,
   FaLock as FeatureLock,
   FaChartLine as FeatureChart,
   FaShoppingBag as FeatureBag,
@@ -120,7 +120,7 @@ const [loading, setLoading] = useState(true);
 <Banner/>
 <Nearby/>
 <PopularGround/>
-<Newonadugalam></Newonadugalam>
+{/* <Newonadugalam></Newonadugalam> */}
 
 
 

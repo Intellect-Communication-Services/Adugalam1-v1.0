@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { GiBurningRoundShot } from "react-icons/gi";
 import "./Bottomnavbar.css";
 import {
   FaHome,
@@ -8,6 +9,7 @@ import {
   FaUser,
 } from "react-icons/fa";
 import { useNavigate, NavLink, useLocation } from "react-router-dom";
+import { RiFontSize } from "react-icons/ri";
 
 const Bottomnavbar = () => {
 
@@ -37,7 +39,7 @@ const Bottomnavbar = () => {
     fetchBookings();
   }, []);
 
-  const validPaths = ["/", "/events", "/cart", "/mybooking", "/profile"];
+  const validPaths = ["/", "/events", "/Bookhome", "/mybooking", "/profile"];
   const isIndicatorVisible = validPaths.includes(location.pathname);
 
   return (
@@ -53,9 +55,9 @@ const Bottomnavbar = () => {
           <span className="nav-label">Events</span>
         </NavLink>
 
-        <NavLink to="/cart" className="nav-item">
-          <FaShoppingCart />
-          <span className="nav-label">Cart</span>
+        <NavLink to="/Bookhome" className="nav-item">
+          <GiBurningRoundShot size={30}  />
+          <span className="nav-label">Grounds</span>
         </NavLink>
 
         <NavLink to="/mybooking" className="nav-item">
